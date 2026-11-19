@@ -13,6 +13,11 @@ public abstract class DialogueInteract : MonoBehaviour, IInteractable
     {
         get; protected set;
     }
+
+    public bool Repeat
+    {
+        get; protected set;
+    }
     protected bool displayingCheck = false;
     protected bool endedDialogueLines = false;
 
@@ -20,16 +25,28 @@ public abstract class DialogueInteract : MonoBehaviour, IInteractable
 
     public virtual void InteractAction(GameObject _interacter)
     {
-        DisplayDialogueString?.Invoke(dialogueLines[index], dialogueImage, Continuous, endedDialogueLines);
-
         if (Continuous)
         {
             if (index + 1 < dialogueLines.Count)
             {
                 index++;
+                if (DialogueHandler.currentSpeaker != null)
+                {
+                    if (DialogueHandler.currentSpeaker != gameObject)
+                    {
+                        index = 0;
+                        DialogueHandler.currentSpeaker = gameObject;
+                    }
+                }
+                else
+                {
+                    DialogueHandler.currentSpeaker = gameObject;
+                }
             } else
             {
                 endedDialogueLines = true;
+                DialogueHandler.currentSpeaker = null;
+                index = (Repeat) ? 0 : index;
             }
         } else
         {
@@ -38,13 +55,29 @@ public abstract class DialogueInteract : MonoBehaviour, IInteractable
                 if (!displayingCheck)
                 {
                     index++;
+                    if (DialogueHandler.currentSpeaker != null)
+                    {
+                        if (DialogueHandler.currentSpeaker != gameObject)
+                        {
+                            index = 0;
+                            DialogueHandler.currentSpeaker = gameObject;
+                        }
+                    } else
+                    {
+                        DialogueHandler.currentSpeaker = gameObject;
+                    }
                 }
             } else
             {
                 endedDialogueLines = true;
+                DialogueHandler.currentSpeaker = null;
+                index = (Repeat) ? 0 : index;
             }
 
             displayingCheck = !displayingCheck;
         }
+
+        DisplayDialogueString?.Invoke(dialogueLines[index], dialogueImage, Continuous, endedDialogueLines);
+        endedDialogueLines = (Repeat) ? false : endedDialogueLines;
     }
 }

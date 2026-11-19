@@ -6,6 +6,7 @@ public class TobyTheFishTalk : DialogueInteract
     private void Start()
     {
         Continuous = false;
+        Repeat = false;
 
         dialogueLines = new List<string>
         {

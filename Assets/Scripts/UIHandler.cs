@@ -95,17 +95,7 @@ public class UIHandler : MonoBehaviour
                 targetDialoguePos = baseDialoguePos;
             } else
             {
-                if (displayingDialogue)
-                {
-                    dialogueText.text = _text;
-                    dialogueImage.sprite = (_image != null) ? _image : null;
-                    StartCoroutine(TextIncrement(_text));
-
-                    targetDialoguePos = baseDialoguePos;
-                } else
-                {
-                    targetDialoguePos = hiddenDialoguePos;
-                }
+                targetDialoguePos = hiddenDialoguePos;
 
                 displayingDialogue = !displayingDialogue;
             }

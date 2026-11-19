@@ -51,7 +51,7 @@ public class PlayerAction : MonoBehaviour
                     if (inputs.Player.Interact.WasPressedThisFrame())
                     {
                         interactable = _interactable;
-                        interactable.InteractAction(gameObject);
+                        interactable?.InteractAction(gameObject);
                     }
                 }
                 else
@@ -63,7 +63,7 @@ public class PlayerAction : MonoBehaviour
             {
                 if (inputs.Player.Interact.WasPressedThisFrame())
                 {
-                    interactable.InteractAction(gameObject);
+                    interactable?.InteractAction(gameObject);
                     interactable = null;
                 }
             }
@@ -73,7 +73,7 @@ public class PlayerAction : MonoBehaviour
             {
                 if (inputs.Player.Interact.WasPressedThisFrame())
                 {
-                    _interactable.InteractAction(gameObject);
+                    _interactable?.InteractAction(gameObject);
                 }
             }
         }
