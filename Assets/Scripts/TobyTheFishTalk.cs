@@ -8,7 +8,7 @@ public class TobyTheFishTalk : DialogueInteract
         Continuous = false;
         Repeat = false;
 
-        dialogueLines = new List<string>
+        DialogueLines = new List<string>
         {
             "Hello I am test guy",
             "Check out the toby the fish tiktok",

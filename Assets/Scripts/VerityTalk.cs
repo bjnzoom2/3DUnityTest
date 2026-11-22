@@ -8,7 +8,7 @@ public class VerityTalk : DialogueInteract
         Continuous = true;
         Repeat = true;
 
-        dialogueLines = new List<string>
+        DialogueLines = new List<string>
         {
             "Hey, it's me, It's verity",
             "Ask me anything",
