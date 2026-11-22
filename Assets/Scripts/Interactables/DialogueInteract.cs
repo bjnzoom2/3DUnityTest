@@ -19,7 +19,7 @@ public abstract class DialogueInteract : MonoBehaviour, IInteractable
     {
         get; protected set;
     }
-    public bool hasFinished = false;
+    [NonSerialized] public bool hasFinished = false;
 
     public virtual void InteractAction(GameObject _interacter)
     {
